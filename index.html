@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Effectifs par Filière</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        height: auto;
+        background: linear-gradient(135deg, #fdf2f8, #e0f2fe 50%, #fef3c7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 520px;
+        background: linear-gradient(145deg, #ffffff, #f8fbff);
+        padding: 28px;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+        animation: fadeIn 0.5s ease;
+    }
+
+    h1,h2,h3 {
+        text-align: center;
+        margin-bottom: 18px;
+        color: #312e81;
+        background: linear-gradient(90deg, #7c3aed, #2563eb);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .formulaire {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    label {
+        display: block;
+        margin-top: 8px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px 14px;
+        margin-top: 5px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        outline: none;
+        background: linear-gradient(90deg, #ffffff, #f8fbff);
+        transition: 
+            border-color 0.2s, 
+            box-shadow 0.2s, 
+            transform 0.2s;
+    }
+
+    input:focus {
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+        transform: translateY(-1px);
+    }
+
+    button {
+        width: 100%;
+        margin-top: 18px;
+        padding: 12px;
+        background: linear-gradient(135deg, #8b5cf6, #2563eb, #06b6d4);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 
+            transform 0.2s, 
+            box-shadow 0.2s, 
+            background 0.2s;
+        box-shadow: 0 6px 16px rgba(139, 92, 246, 0.25);
+    }
+
+    button:hover {
+        background: linear-gradient(135deg, #7c3aed, #1d4ed8, #0891b2);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    small {
+        color: #dc2626;
+        display: block;
+        margin-top: 4px;
+        height: 18px;
+        font-size: 13px;
+    }
+
+    ul {
+        list-style: none;
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    li {
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #fdf2f8, #f8fafc);
+        border: 1px solid #e2e8f0;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    li:hover {
+        transform: translateX(2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    hr {
+        margin: 24px 0;
+        border: none;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<body>
+    <div class="container">
+
+        <h1>Gestion des Effectifs par Filière</h1>
+
+        <div class="formulaire">
+
+            <label>Nom de la filière</label>
+            <input type="text" id="filiere" placeholder="Ex : L1GL">
+            <small id="erreurFiliere"></small>
+
+            <label>Effectif</label>
+            <input type="number" id="effectif" placeholder="Ex : 30">
+            <small id="erreurEffectif"></small>
+
+            <button id="ajouter">Ajouter la filière</button>
+
+        </div>
+
+        <hr>
+
+        <h2>Filières enregistrées</h2>
+
+        <ul id="liste">
+            
+        </ul>
+
+        <h3 id="total">Total : 0 étudiants</h3>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
