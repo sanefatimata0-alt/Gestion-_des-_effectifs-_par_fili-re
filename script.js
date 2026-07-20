@@ -1,6 +1,5 @@
-let tableauxFilieres = JSON.parse(localStorage.getItem("filieres")) || [];
-let tableauEffectifs = JSON.parse(localStorage.getItem("effectifs")) || [];
-
+let tableauxFilieres = [];
+let tableauEffectifs = [];
 
 let filiere = document.getElementById("filiere");
 let effectif = document.getElementById("effectif");
@@ -12,16 +11,21 @@ let liste = document.getElementById("liste");
 let total = document.getElementById("total");
 
 let bouton = document.getElementById("ajouter");
+
+// 🔹 Charger les données déjà enregistrées
+tableauxFilieres = JSON.parse(localStorage.getItem("filieres")) || [];
+tableauEffectifs = JSON.parse(localStorage.getItem("effectifs")) || [];
+
 afficher();
 
 bouton.addEventListener("click", () => {
-
     erreurFiliere.textContent = "";
     erreurEffectif.textContent = "";
 
     let nom = filiere.value.trim();
     let nombre = Number(effectif.value);
     let valide = true;
+
     if (nom == "") {
         erreurFiliere.textContent = "Veuillez saisir une filière.";
         valide = false;
@@ -29,7 +33,6 @@ bouton.addEventListener("click", () => {
     if (effectif.value == "") {
         erreurEffectif.textContent = "Veuillez saisir un effectif.";
         valide = false;
-
     }
     if (isNaN(nombre) && effectif.value != "") {
         erreurEffectif.textContent = "Veuillez saisir un nombre valide.";
@@ -43,6 +46,7 @@ bouton.addEventListener("click", () => {
         erreurEffectif.textContent = "L'effectif doit être supérieur ou égal à 10.";
         valide = false;
     }
+
     if (valide) {
         tableauxFilieres.push(nom);
         tableauEffectifs.push(nombre);
@@ -50,12 +54,11 @@ bouton.addEventListener("click", () => {
         localStorage.setItem("effectifs", JSON.stringify(tableauEffectifs));
 
         afficher();
-
         filiere.value = "";
         effectif.value = "";
     }
-
 });
+
 function afficher() {
     liste.innerHTML = "";
     let somme = 0;
@@ -63,7 +66,7 @@ function afficher() {
         let li = document.createElement("li");
         li.textContent = tableauxFilieres[i] + " : " + tableauEffectifs[i] + " étudiants";
         liste.appendChild(li);
-        somme = somme + tableauEffectifs[i];
+        somme += tableauEffectifs[i];
     }
     total.textContent = "Total : " + somme + " étudiants";
 }
